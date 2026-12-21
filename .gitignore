@@ -221,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# TachyonPulse specific exclusions
+
+# Python virtual environment
+.venv315/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables and secrets
+.env.*
+!.env.example
+
+# Node dependencies and build files
+node_modules/
+dist/
+
+# Generated temporary profiling files
+*.prof
+*.pstats
+# Generated profiling reports and binary data
+profiles/
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/

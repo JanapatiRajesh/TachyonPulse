@@ -1,0 +1,132 @@
+# TACHYONPULSE
+## API CONCURRENCY AND STRESS TEST REPORT
+
+### 1. Introduction
+
+This test evaluates the performance and reliability of the TachyonPulse backend API under concurrent request conditions.
+
+The objective is to determine whether the predictive hung-process detection API can handle multiple simultaneous requests successfully.
+
+### 2. Testing Configuration
+
+- Project: TachyonPulse
+- Backend: FastAPI
+- Programming Language: Python
+- HTTP Client: Requests
+- Concurrency Tool: ThreadPoolExecutor
+- API Endpoint: `/hung-process-prediction/5408`
+- Total Requests: 100
+- Concurrent Workers: 10
+
+### 3. Testing Methodology
+
+A Python stress testing script was developed using ThreadPoolExecutor.
+
+The script sends 100 HTTP GET requests to the predictive process monitoring API using 10 concurrent workers.
+
+For each request, the script measures response time and checks whether the API returns a successful response with the expected process ID.
+
+### 4. Stress Test Results
+
+| Metric | Result |
+|---|---:|
+| Total Requests | 100 |
+| Successful Requests | 100 |
+| Failed Requests | 0 |
+| Success Rate | 100% |
+| Average Response Time | 100.23 ms |
+| Minimum Response Time | 13.16 ms |
+| Maximum Response Time | 381.54 ms |
+| Total Execution Time | 1.05 seconds |
+| Throughput | 95.35 requests/second |
+
+### 5. Performance Analysis
+
+- All 100 API requests completed successfully.
+- No request failures were observed.
+- The average response time was approximately 100 milliseconds.
+- The backend achieved approximately 95 successful requests per second during the test.
+- The API remained responsive under the tested concurrent workload.
+
+### 6. Conclusion
+
+The TachyonPulse backend successfully handled 100 concurrent API requests using 10 worker threads.
+
+The test achieved a 100% request success rate with an average response time of 100.23 milliseconds.
+
+These results demonstrate successful API concurrency handling under the tested conditions. Further testing with higher request volumes, longer durations, and increased concurrency is required to evaluate scalability and maximum system capacity.
+
+### 7. Future Improvements
+
+- Test with 500 and 1,000 requests.
+- Increase concurrent workers.
+- Perform longer-duration load testing.
+- Monitor CPU and memory during stress testing.
+- Evaluate API behavior under sustained heavy workloads.
+
+**Project: TachyonPulse – Zero-Overhead Production Async & Thread Profiler**
+## 4. High-Load Performance Test
+
+### Testing Configuration
+- Total Requests: 500
+- Concurrent Workers: 50
+- API Endpoint: `/hung-process-prediction/5408`
+- Testing Method: Concurrent HTTP requests using Python ThreadPoolExecutor.
+- Results File: `high_load_results.csv`
+
+### High-Load Test Results
+
+| Metric | Result |
+|---|---:|
+| Total Requests | 500 |
+| Successful Requests | 500 |
+| Failed Requests | 0 |
+| Success Rate | 100% |
+| Average Response Time | 382.71 ms |
+| Maximum Response Time | 840.32 ms |
+| Minimum Response Time | 56.80 ms |
+| Total Duration | 4.04 seconds |
+| Throughput | 123.77 requests/second |
+
+### Observations
+- All 500 requests completed successfully.
+- No failed requests were recorded.
+- Average response time increased under higher concurrency.
+- Throughput increased compared with the earlier 100-request test.
+- The API handled the tested concurrent workload successfully.
+
+### Conclusion
+The high-load test demonstrated that the TachyonPulse predictive process monitoring API successfully handled 500 requests with 50 concurrent workers, achieving a 100% success rate and approximately 123.77 successful requests per second.
+
+These results apply to the tested local environment and do not establish production-scale performance.
+
+The detailed request results were saved in `high_load_results.csv`.
+## 5. Post-Stress-Test System Stability Verification
+
+### Verification Results
+
+After completing the 500-request high-load test, the predictive process monitoring API was tested again to verify system stability.
+
+| Metric | Result |
+|---|---:|
+| Process PID | 5408 |
+| Risk Score | 20 |
+| Risk Level | Low |
+| Heartbeat Samples | 10 |
+| Average Heartbeat Interval | 2.029 seconds |
+| Heartbeat Variability | 0.006 seconds |
+| Heartbeat Delay | 1.7 seconds |
+| Heartbeat Timeout | 5 seconds |
+| Trend Detected | False |
+
+### Observations
+- The backend API responded successfully after the high-load test.
+- The workload process remained responsive.
+- The heartbeat delay remained below the configured timeout.
+- The predictive detector reported Low risk.
+- No increasing heartbeat trend was detected.
+
+### Conclusion
+The post-test verification indicates that TachyonPulse continued operating normally after the 500-request high-load test. The predictive monitoring system reported a stable heartbeat and Low risk for the monitored process.
+
+This confirms successful operation in the tested local environment.

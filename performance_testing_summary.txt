@@ -1,0 +1,123 @@
+# TACHYONPULSE
+# PERFORMANCE TESTING SUMMARY
+
+## 1. Introduction
+
+TachyonPulse is a process monitoring and profiling system designed to detect unresponsive processes, analyze heartbeat patterns, and provide predictive risk notifications.
+
+This document summarizes the performance, overhead, stress, and stability tests conducted on the local development environment.
+
+## 2. Stress Test – 100 Requests
+
+### Configuration
+- Total Requests: 100
+- Concurrent Users: 10
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Total Requests | 100 |
+| Successful Requests | 100 |
+| Failed Requests | 0 |
+| Average Response Time | 100.23 ms |
+| Maximum Response Time | 381.54 ms |
+| Minimum Response Time | 13.16 ms |
+| Total Duration | 1.05 seconds |
+| Throughput | 95.35 requests/second |
+
+**Observation:** All 100 requests completed successfully with no failures.
+
+## 3. High-Load Test – 500 Requests
+
+### Configuration
+- Total Requests: 500
+- Concurrent Workers: 50
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Total Requests | 500 |
+| Successful Requests | 500 |
+| Failed Requests | 0 |
+| Success Rate | 100% |
+| Average Response Time | 382.71 ms |
+| Maximum Response Time | 840.32 ms |
+| Minimum Response Time | 56.80 ms |
+| Total Duration | 4.04 seconds |
+| Throughput | 123.77 requests/second |
+
+**Observation:** The API handled all 500 requests successfully. Average response time increased under higher concurrency, while throughput also increased.
+
+Detailed results: `high_load_results.csv`
+
+## 4. Overhead Benchmark
+
+The monitoring overhead was evaluated by comparing baseline operation against active monitoring.
+
+### Extended Benchmark Results
+
+| Metric | Baseline Average | Active Monitoring Average |
+|---|---:|---:|
+| Backend CPU | 0.05% | 0.22% |
+| Workload CPU | 1.41% | 1.20% |
+| Backend Memory | 25.62 MB | 25.62 MB |
+| Workload Memory | 26.60 MB | 26.65 MB |
+
+### Observations
+- Backend CPU increased by 0.17 percentage points.
+- Workload CPU decreased by 0.21 percentage points.
+- Backend memory remained unchanged.
+- Workload memory increased by approximately 0.05 MB.
+
+**Conclusion:** The measurements indicate low resource usage during this particular test. They do not establish zero overhead.
+
+## 5. Post-Stress-Test Stability Verification
+
+After the high-load test, the predictive monitoring API was checked again.
+
+| Metric | Result |
+|---|---:|
+| Process PID | 5408 |
+| Risk Score | 20 |
+| Risk Level | Low |
+| Heartbeat Samples | 10 |
+| Average Heartbeat Interval | 2.029 seconds |
+| Heartbeat Variability | 0.006 seconds |
+| Heartbeat Delay | 1.7 seconds |
+| Timeout | 5 seconds |
+| Trend Detected | False |
+
+**Observation:** The workload process remained responsive, and the predictive detector reported Low risk.
+
+## 6. Performance Test Comparison
+
+| Test | Requests | Concurrent Workers | Success Rate | Throughput |
+|---|---:|---:|---:|---:|
+| Stress Test | 100 | 10 | 100% | 95.35/sec |
+| High-Load Test | 500 | 50 | 100% | 123.77/sec |
+
+## 7. Overall Conclusion
+
+TachyonPulse successfully completed the conducted local stress and high-load tests with no failed API requests.
+
+The extended overhead benchmark showed low resource usage, with no measurable increase in average backend memory consumption. Post-test verification also confirmed that the monitored workload process remained responsive and was classified as Low risk.
+
+These results demonstrate successful operation under the tested conditions. Further sustained-duration, larger-scale, and multi-process testing would be required before making production performance claims.
+
+## 8. Generated Test Files
+
+- `benchmark_results.csv`
+- `extended_benchmark_results.csv`
+- `high_load_results.csv`
+- `benchmark_cpu_comparison.png`
+- `benchmark_memory_comparison.png`
+- `extended_cpu_comparison.png`
+- `extended_memory_comparison.png`
+- `benchmark_report.txt`
+- `stress_test_report.txt`
+
+**Project:** TachyonPulse  
+**Testing Environment:** Local Windows development environment  
+**Testing Status:** Completed for the documented test scenarios
