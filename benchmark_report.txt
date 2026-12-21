@@ -1,0 +1,142 @@
+# TACHYONPULSE
+## Performance and Monitoring Overhead Benchmark Report
+
+### 1. Introduction
+
+TachyonPulse is a process monitoring and profiling system designed to detect unresponsive processes, monitor heartbeat activity, analyze process behavior, and provide real-time risk notifications.
+
+This benchmark evaluates the resource usage of TachyonPulse during baseline and active monitoring conditions.
+
+### 2. Objective
+
+The objectives of this benchmark are:
+
+- Measure backend CPU usage.
+- Measure workload CPU usage.
+- Measure backend memory consumption.
+- Measure workload memory consumption.
+- Compare resource usage before and during active monitoring.
+
+### 3. Testing Environment
+
+- Operating System: Windows
+- Programming Language: Python
+- Backend Framework: FastAPI
+- Monitoring Library: psutil
+- Data Analysis: Pandas
+- Graph Generation: Matplotlib
+- Backend Port: 8000
+- Workload Port: 8001
+
+### 4. Testing Methodology
+
+Two test scenarios were performed.
+
+**Test 1: Baseline**
+
+The backend and workload processes were measured without actively calling the predictive monitoring API.
+
+**Test 2: Active Monitoring**
+
+The predictive monitoring API was repeatedly called to evaluate resource consumption during active monitoring.
+
+Each scenario collected 10 measurements of CPU and memory usage.
+
+### 5. Benchmark Results
+
+#### CPU Usage Comparison
+
+| Process | Baseline | Active Monitoring |
+|---|---:|---:|
+| Backend CPU | 0.00% | 0.00% |
+| Workload CPU | 2.34% | 3.12% |
+
+Workload CPU usage increased by 0.78 percentage points during active monitoring. Backend CPU remained at 0.00% in the measured samples.
+
+#### Memory Usage Comparison
+
+| Process | Baseline | Active Monitoring |
+|---|---:|---:|
+| Backend Memory | 34.42 MB | 34.42 MB |
+| Workload Memory | 26.71 MB | 26.71 MB |
+
+No measurable memory increase was observed in either process during this test.
+
+### 6. Graphical Analysis
+
+Two graphs were generated using Matplotlib:
+
+1. CPU Usage Comparison – compares backend and workload CPU usage.
+2. Memory Usage Comparison – compares backend and workload memory consumption.
+
+Generated files:
+
+- benchmark_cpu_comparison.png
+- benchmark_memory_comparison.png
+
+### 7. Observations
+
+- Backend CPU usage remained at 0.00% in the recorded samples.
+- Workload CPU usage increased slightly during active monitoring.
+- Backend memory usage remained stable at 34.42 MB.
+- Workload memory usage remained stable at 26.71 MB.
+- No measurable memory overhead was observed in this short benchmark.
+
+### 8. Conclusion
+
+The preliminary benchmark indicates that TachyonPulse performed its predictive monitoring API checks without a measurable increase in memory consumption during the test.
+
+A small increase in workload CPU usage was observed during active monitoring. Further testing under longer durations and heavier workloads is required to evaluate monitoring overhead reliably.
+
+### 9. Future Improvements
+
+- Perform longer-duration benchmark tests.
+- Test with multiple monitored processes.
+- Evaluate CPU and memory usage under high workloads.
+- Measure the complete backend process tree.
+- Compare monitoring overhead across different monitoring intervals.
+- Generate automated performance reports.
+
+**Project: TachyonPulse – Zero-Overhead Production Async & Thread Profiler**
+---
+
+### 10. Extended Performance Benchmark
+
+A second benchmark was conducted to evaluate TachyonPulse over a longer period.
+
+**Testing duration:**
+- Baseline: 30 seconds
+- Active Monitoring: 30 seconds
+- Measurement interval: Approximately 1 second
+- Total measurements: 60
+
+#### Extended CPU and Memory Results
+
+| Metric | Baseline | Active Monitoring |
+|---|---:|---:|
+| Backend Average CPU | 0.05% | 0.22% |
+| Workload Average CPU | 1.41% | 1.20% |
+| Backend Average Memory | 25.62 MB | 25.62 MB |
+| Workload Average Memory | 26.60 MB | 26.65 MB |
+
+#### Extended Benchmark Observations
+
+1. Backend average CPU usage increased by 0.17 percentage points.
+2. Workload average CPU usage decreased by 0.21 percentage points.
+3. Backend memory usage remained unchanged.
+4. Workload memory usage increased by only 0.05 MB.
+5. The maximum observed backend CPU usage during active monitoring was 1.50%.
+6. The maximum observed workload CPU usage during active monitoring was 11.70%.
+
+#### Extended Benchmark Graphs
+
+The following graphs were generated:
+
+- extended_cpu_comparison.png
+- extended_memory_comparison.png
+
+#### Extended Benchmark Conclusion
+
+The extended benchmark indicates that TachyonPulse maintained relatively stable memory consumption during the test. CPU usage remained low, although small variations occurred between baseline and active monitoring.
+
+Additional repeated tests with larger workloads and longer durations are required to establish reliable monitoring overhead measurements.
